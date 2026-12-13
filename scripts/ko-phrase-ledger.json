@@ -10,8 +10,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-greet-0.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 17597
  },
  {
   "phrase_id": "word-greet-1",
@@ -24,8 +25,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-greet-1.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 15089
  },
  {
   "phrase_id": "word-greet-2",
@@ -38,8 +40,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-greet-2.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 16343
  },
  {
   "phrase_id": "word-greet-3",
@@ -52,8 +55,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-greet-3.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 17597
  },
  {
   "phrase_id": "word-greet-4",
@@ -66,8 +70,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-greet-4.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 23030
  },
  {
   "phrase_id": "word-family-0",
@@ -80,8 +85,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-family-0.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 12581
  },
  {
   "phrase_id": "word-family-1",
@@ -94,8 +100,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-family-1.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 15089
  },
  {
   "phrase_id": "word-family-2",
@@ -108,8 +115,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-family-2.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 13835
  },
  {
   "phrase_id": "word-family-3",
@@ -122,8 +130,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-family-3.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 12581
  },
  {
   "phrase_id": "word-family-4",
@@ -136,8 +145,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-family-4.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 11327
  },
  {
   "phrase_id": "word-food-0",
@@ -150,8 +160,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-food-0.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 10074
  },
  {
   "phrase_id": "word-food-1",
@@ -164,8 +175,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-food-1.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 11327
  },
  {
   "phrase_id": "word-food-2",
@@ -178,8 +190,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-food-2.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 13835
  },
  {
   "phrase_id": "word-food-3",
@@ -192,8 +205,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-food-3.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 16343
  },
  {
   "phrase_id": "word-food-4",
@@ -206,8 +220,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-food-4.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 15089
  },
  {
   "phrase_id": "word-school-0",
@@ -220,8 +235,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-school-0.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 13835
  },
  {
   "phrase_id": "word-school-1",
@@ -234,8 +250,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-school-1.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 15089
  },
  {
   "phrase_id": "word-school-2",
@@ -248,8 +265,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-school-2.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 12581
  },
  {
   "phrase_id": "word-school-3",
@@ -262,8 +280,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-school-3.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 11327
  },
  {
   "phrase_id": "word-school-4",
@@ -276,8 +295,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-school-4.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 15089
  },
  {
   "phrase_id": "word-color-0",
@@ -290,8 +310,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-color-0.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 13835
  },
  {
   "phrase_id": "word-color-1",
@@ -304,8 +325,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-color-1.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 12581
  },
  {
   "phrase_id": "word-color-2",
@@ -318,8 +340,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-color-2.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 12581
  },
  {
   "phrase_id": "word-color-3",
@@ -332,8 +355,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-color-3.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 13835
  },
  {
   "phrase_id": "word-color-4",
@@ -346,8 +370,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-color-4.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 12581
  },
  {
   "phrase_id": "word-animal-0",
@@ -360,8 +385,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-animal-0.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 15089
  },
  {
   "phrase_id": "word-animal-1",
@@ -374,8 +400,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-animal-1.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 15089
  },
  {
   "phrase_id": "word-animal-2",
@@ -388,8 +415,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-animal-2.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 12581
  },
  {
   "phrase_id": "word-animal-3",
@@ -402,8 +430,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-animal-3.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 15089
  },
  {
   "phrase_id": "word-animal-4",
@@ -416,8 +445,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-animal-4.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 11327
  },
  {
   "phrase_id": "word-feeling-0",
@@ -430,8 +460,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-feeling-0.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 12581
  },
  {
   "phrase_id": "word-feeling-1",
@@ -444,8 +475,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-feeling-1.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 13835
  },
  {
   "phrase_id": "word-feeling-2",
@@ -458,8 +490,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-feeling-2.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 16343
  },
  {
   "phrase_id": "word-feeling-3",
@@ -472,8 +505,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-feeling-3.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 18851
  },
  {
   "phrase_id": "word-feeling-4",
@@ -486,8 +520,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/word-feeling-4.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 15089
  },
  {
   "phrase_id": "chiikawa-0",
@@ -500,8 +535,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/chiikawa-0.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 30554
  },
  {
   "phrase_id": "chiikawa-1",
@@ -514,8 +550,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/chiikawa-1.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 23030
  },
  {
   "phrase_id": "chiikawa-2",
@@ -528,8 +565,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/chiikawa-2.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 15089
  },
  {
   "phrase_id": "chiikawa-3",
@@ -542,8 +580,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/chiikawa-3.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 21358
  },
  {
   "phrase_id": "chiikawa-4",
@@ -556,8 +595,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/chiikawa-4.mp3",
-  "status": "pending",
-  "native_check": "修正済み: 힘냈다 を 힘내자 に変更（がんばろうね）。韓国語話者の確認は未了"
+  "status": "done",
+  "native_check": "修正済み: 힘냈다 を 힘내자 に変更（がんばろうね）。韓国語話者の確認は未了",
+  "bytes": 17597
  },
  {
   "phrase_id": "jose-0",
@@ -570,8 +610,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/jose-0.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 29300
  },
  {
   "phrase_id": "jose-1",
@@ -584,8 +625,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/jose-1.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 28046
  },
  {
   "phrase_id": "jose-2",
@@ -598,8 +640,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/jose-2.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 15089
  },
  {
   "phrase_id": "jose-3",
@@ -612,8 +655,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/jose-3.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 16343
  },
  {
   "phrase_id": "jose-4",
@@ -626,8 +670,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/jose-4.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 24284
  },
  {
   "phrase_id": "jose-5",
@@ -640,8 +685,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/jose-5.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 34315
  },
  {
   "phrase_id": "jose-6",
@@ -654,8 +700,9 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/jose-6.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 23030
  },
  {
   "phrase_id": "jose-7",
@@ -668,7 +715,8 @@
   "model": "eleven_v4",
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/jose-7.mp3",
-  "status": "pending",
-  "native_check": "未確認"
+  "status": "done",
+  "native_check": "未確認",
+  "bytes": 13835
  }
 ]
