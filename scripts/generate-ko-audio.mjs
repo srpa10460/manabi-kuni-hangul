@@ -42,7 +42,16 @@ const headers = { "xi-api-key": key };
 
 async function getJson(url) {
   const r = await fetch(API + url, { headers });
-  if (!r.ok) throw new Error(`${url} -> HTTP ${r.status}`);
+  if (!r.ok) {
+    let why = "";
+    try {
+      const d = (await r.json()).detail;
+      why = typeof d === "string" ? d : `${d?.status ?? ""} ${d?.message ?? ""}`;
+    } catch (_) {}
+    console.error(`ElevenLabs が ${url} を拒否しました（HTTP ${r.status}）: ${why.trim()}`);
+    console.error("401 で missing_permissions の場合は、APIキーの権限（models_read / user_read / voices_read / text_to_speech）を許可してください。");
+    process.exit(6);
+  }
   return r.json();
 }
 const usage = (s) => ({
