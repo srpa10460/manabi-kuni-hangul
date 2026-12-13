@@ -548,8 +548,8 @@
  {
   "phrase_id": "chiikawa-4",
   "source": "CHIIKAWA_LINES",
-  "ko_display": "힘냈다!",
-  "read_text": "힘냈다!",
+  "ko_display": "힘내자!",
+  "read_text": "힘내자!",
   "ja_meaning": "がんばろうね。",
   "romanization": "",
   "chars": 4,
@@ -557,7 +557,7 @@
   "voice_id": "jSpOhBjpBv24H71iq4pg",
   "file": "audio/ko/chiikawa-4.mp3",
   "status": "pending",
-  "native_check": "要確認: 힘냈다 は過去形。がんばろうね なら 힘내자 が自然"
+  "native_check": "修正済み: 힘냈다 を 힘내자 に変更（がんばろうね）。韓国語話者の確認は未了"
  },
  {
   "phrase_id": "jose-0",

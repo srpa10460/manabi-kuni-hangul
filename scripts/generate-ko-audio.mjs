@@ -131,4 +131,4 @@ for (const row of pending) {
 
 const after = usage(await getJson("/v1/user/subscription"));
 log(`生成 ${made}件。利用枠: ${before.used} -> ${after.used}（差 ${after.used - before.used}）、残り ${after.remaining}`);
-log("発音確認が必要なフレーズ: chiikawa-4（힘냈다 は過去形。がんばろうね なら 힘내자）。その他も韓国語に習熟した人の確認が未了です。");
+log("発音確認が必要なフレーズ: 全件。韓国語に習熟した人の確認が未了です（chiikawa-4 は 힘내자 に修正済み）。");
