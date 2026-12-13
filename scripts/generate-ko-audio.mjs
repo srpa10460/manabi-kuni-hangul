@@ -4,6 +4,7 @@
 //   node scripts/generate-ko-audio.mjs               確認と見積もりだけ（生成しない）
 //   node scripts/generate-ko-audio.mjs --go --limit 5   代表5件だけ生成
 //   node scripts/generate-ko-audio.mjs --go             残り全部を生成
+//   --no-usage-check を付けると、読み取り権限のないキー（Text to Speechのみ）でも動く（送信1000文字まで）
 // 安全設計:
 //   - 生成前に購読情報を取得し、見積もり文字数と残量を照合する（過去の報告値は使わない）
 //   - 採用済み（ファイルあり）のフレーズは再生成しない
@@ -25,6 +26,8 @@ const SAFETY_FACTOR = 2; // 1文字あたり1クレジット超の可能性に�
 
 const args = process.argv.slice(2);
 const go = args.includes("--go");
+const noCheck = args.includes("--no-usage-check"); // 読み取り権限がないキー用。事前確認を省略する
+const NO_CHECK_MAX_CHARS = 1000; // 事前確認を省略するときの送信文字数の上限
 const limitIdx = args.indexOf("--limit");
 const limit = limitIdx >= 0 ? Number(args[limitIdx + 1]) : Infinity;
 
@@ -69,27 +72,33 @@ const have = (row) => fs.existsSync(path.join(root, row.file)) && row.status ===
 const pending = ledger.filter((r) => !have(r)).slice(0, limit);
 const chars = pending.reduce((a, r) => a + [...r.read_text].length, 0);
 
-const before = usage(await getJson("/v1/user/subscription"));
-log(`購読: ${JSON.stringify(before)}`);
-log(`対象: 全${ledger.length}件 / 未処理${pending.length}件 / 送信文字数${chars}`);
-
-// 声とモデルの照合
-const models = await getJson("/v1/models");
-if (!models.some((m) => m.model_id === MODEL)) {
-  log(`モデル ${MODEL} が本人のアカウントで使えません。生成を中止します。`);
-  process.exit(3);
-}
-try {
-  const v = await getJson(`/v1/voices/${VOICE_ID}`);
-  log(`声を確認: ${v.name}`);
-} catch (e) {
-  log(`声 ${VOICE_ID} をアカウントで確認できません（${e.message}）。ライブラリの声を「マイボイス」に追加してから再実行してください。`);
-  process.exit(4);
-}
-
-if (before.remaining < chars * SAFETY_FACTOR) {
-  log(`残量 ${before.remaining} が見積もり ${chars} x ${SAFETY_FACTOR} に足りません。生成を保留します（追加購入・超過課金は承認されていません）。`);
-  process.exit(5);
+let before = null;
+if (noCheck) {
+  if (chars > NO_CHECK_MAX_CHARS) {
+    log(`事前確認を省略する場合、送信文字数は ${NO_CHECK_MAX_CHARS} 文字までです（今回 ${chars}）。--limit で件数を減らしてください。`);
+    process.exit(7);
+  }
+  log(`--no-usage-check: 購読・モデル・声の事前確認を省略します。送信文字数 ${chars}（上限 ${NO_CHECK_MAX_CHARS}）。利用枠は ElevenLabs の画面で確認してください。`);
+} else {
+  before = usage(await getJson("/v1/user/subscription"));
+  log(`購読: ${JSON.stringify(before)}`);
+  log(`対象: 全${ledger.length}件 / 未処理${pending.length}件 / 送信文字数${chars}`);
+  const models = await getJson("/v1/models");
+  if (!models.some((m) => m.model_id === MODEL)) {
+    log(`モデル ${MODEL} が本人のアカウントで使えません。生成を中止します。`);
+    process.exit(3);
+  }
+  try {
+    const v = await getJson(`/v1/voices/${VOICE_ID}`);
+    log(`声を確認: ${v.name}`);
+  } catch (e) {
+    log(`声 ${VOICE_ID} をアカウントで確認できません（${e.message}）。ライブラリの声を「マイボイス」に追加してから再実行してください。`);
+    process.exit(4);
+  }
+  if (before.remaining < chars * SAFETY_FACTOR) {
+    log(`残量 ${before.remaining} が見積もり ${chars} x ${SAFETY_FACTOR} に足りません。生成を保留します（追加購入・超過課金は承認されていません）。`);
+    process.exit(5);
+  }
 }
 if (!go) {
   log("確認のみで終了しました。生成するには --go を付けてください（まず --go --limit 5 を推奨）。");
@@ -117,9 +126,11 @@ for (const row of pending) {
       },
     );
     if (!r.ok) {
+      let why = "";
+      try { const d = (await r.json()).detail; why = typeof d === "string" ? d : `${d?.status ?? ""} ${d?.message ?? ""}`; } catch (_) {}
       row.status = `failed_http_${r.status}`;
       saveLedger();
-      log(`${row.phrase_id}: HTTP ${r.status}。自動再送せず停止します。`);
+      log(`${row.phrase_id}: HTTP ${r.status} ${why.trim()}。自動再送せず停止します。`);
       break;
     }
     const buf = Buffer.from(await r.arrayBuffer());
@@ -138,6 +149,10 @@ for (const row of pending) {
   }
 }
 
-const after = usage(await getJson("/v1/user/subscription"));
-log(`生成 ${made}件。利用枠: ${before.used} -> ${after.used}（差 ${after.used - before.used}）、残り ${after.remaining}`);
+if (before) {
+  const after = usage(await getJson("/v1/user/subscription"));
+  log(`生成 ${made}件。利用枠: ${before.used} -> ${after.used}（差 ${after.used - before.used}）、残り ${after.remaining}`);
+} else {
+  log(`生成 ${made}件。利用枠の前後差は、権限がないため取得していません。ElevenLabs の画面で確認してください。`);
+}
 log("発音確認が必要なフレーズ: 全件。韓国語に習熟した人の確認が未了です（chiikawa-4 は 힘내자 に修正済み）。");
