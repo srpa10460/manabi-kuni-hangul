@@ -526,7 +526,30 @@ button {
     $$(".screen").forEach((s) => s.classList.toggle("active", s.dataset.screen === id));
   }
 
+  // 韓国語は ElevenLabs V4 で作った保存済み mp3 を再生する（通常利用時に外部APIは呼ばない）。
+  // 未生成のフレーズは、端末の読み上げに切り替えず、状態を画面に出す。
+  const KO_AUDIO = { map: {}, loaded: false, player: null };
+  fetch("audio/ko/manifest.json")
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+    .then((m) => { KO_AUDIO.map = m || {}; KO_AUDIO.loaded = true; });
+
+  function speakKo(text) {
+    try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (KO_AUDIO.player) KO_AUDIO.player.pause();
+      const file = KO_AUDIO.map[String(text)];
+      if (!file) {
+        toast(KO_AUDIO.loaded ? "おんせいを じゅんびちゅうだよ" : "ちょっと まってね");
+        return;
+      }
+      KO_AUDIO.player = new Audio(file);
+      KO_AUDIO.player.play().catch(() => toast("おとが ならなかったよ。もういちど おしてね"));
+    } catch (_) {}
+  }
+
   function speak(text, lang = "ja-JP") {
+    if (String(lang).toLowerCase().startsWith("ko")) { speakKo(text); return; }
     try {
       if (!window.speechSynthesis) return;
       window.speechSynthesis.cancel();
