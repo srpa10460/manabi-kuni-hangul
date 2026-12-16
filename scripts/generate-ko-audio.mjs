@@ -16,18 +16,34 @@ import { fileURLToPath } from "node:url";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
-const ledgerPath = path.join(__dirname, "ko-phrase-ledger.json");
-const manifestPath = path.join(root, "audio", "ko", "manifest.json");
+const argv = process.argv.slice(2);
+const argOf = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
+// --set ko（既定: 韓国語）/ --set jaen（日本語・英語）
+const SETS = {
+  ko: { ledger: "ko-phrase-ledger.json", manifest: ["audio", "ko", "manifest.json"] },
+  jaen: { ledger: "jaen-phrase-ledger.json", manifest: ["audio", "jaen", "manifest.json"] },
+};
+const setName = argOf("--set") || "ko";
+if (!SETS[setName]) { console.error(`--set は ko か jaen です（指定: ${setName}）`); process.exit(2); }
+const ledgerPath = path.join(__dirname, SETS[setName].ledger);
+const manifestPath = path.join(root, ...SETS[setName].manifest);
+// 声: ko は Seol。ja / en の既定は Naonao（明るく、やさしい日本語。英語も話せる）。--voice-ja / --voice-en で変更できる
+const VOICES = {
+  ko: "jSpOhBjpBv24H71iq4pg", // Seol - Calm & Clear Korean
+  ja: argOf("--voice-ja") || "ugm72Mu4IdEPFVPLmz5z", // Naonao
+  en: argOf("--voice-en") || "ugm72Mu4IdEPFVPLmz5z", // Naonao
+};
+const voiceOf = (row) => row.voice_id || VOICES[row.lang || "ko"];
 const logPath = path.join(__dirname, "ko-audio-run.log");
 const API = "https://api.elevenlabs.io";
 const MODEL = "eleven_v4";
-const VOICE_ID = "jSpOhBjpBv24H71iq4pg"; // Seol - Calm & Clear Korean（報告値。本人アカウントで照合する）
 const SAFETY_FACTOR = 2; // 1文字あたり1クレジット超の可能性に備え、見積もりの2倍を残量で確保する
 
 const args = process.argv.slice(2);
 const go = args.includes("--go");
 const noCheck = args.includes("--no-usage-check"); // 読み取り権限がないキー用。事前確認を省略する
-const NO_CHECK_MAX_CHARS = 1000; // 事前確認を省略するときの送信文字数の上限
+const NO_CHECK_MAX_CHARS = Number(argOf("--max-chars") || 1000); // 事前確認を省略するときの送信文字数の上限（--max-chars で変更）
+const only = (argOf("--only") || "").split(",").filter(Boolean); // 試し生成用: 指定したIDだけ
 const limitIdx = args.indexOf("--limit");
 const limit = limitIdx >= 0 ? Number(args[limitIdx + 1]) : Infinity;
 
@@ -69,7 +85,7 @@ const usage = (s) => ({
 
 const ledger = JSON.parse(fs.readFileSync(ledgerPath, "utf8"));
 const have = (row) => fs.existsSync(path.join(root, row.file)) && row.status === "done";
-const pending = ledger.filter((r) => !have(r)).slice(0, limit);
+const pending = ledger.filter((r) => !have(r) && (only.length === 0 || only.includes(r.phrase_id))).slice(0, limit);
 const chars = pending.reduce((a, r) => a + [...r.read_text].length, 0);
 
 let before = null;
@@ -89,10 +105,10 @@ if (noCheck) {
     process.exit(3);
   }
   try {
-    const v = await getJson(`/v1/voices/${VOICE_ID}`);
+    const v = await getJson(`/v1/voices/${voiceOf(pending[0] || ledger[0])}`);
     log(`声を確認: ${v.name}`);
   } catch (e) {
-    log(`声 ${VOICE_ID} をアカウントで確認できません（${e.message}）。ライブラリの声を「マイボイス」に追加してから再実行してください。`);
+    log(`声 ${voiceOf(pending[0] || ledger[0])} をアカウントで確認できません（${e.message}）。ライブラリの声を「マイボイス」に追加してから再実行してください。`);
     process.exit(4);
   }
   if (before.remaining < chars * SAFETY_FACTOR) {
@@ -105,7 +121,7 @@ if (!go) {
   process.exit(0);
 }
 
-fs.mkdirSync(path.join(root, "audio", "ko"), { recursive: true });
+fs.mkdirSync(path.dirname(manifestPath), { recursive: true });
 const saveLedger = () => fs.writeFileSync(ledgerPath, JSON.stringify(ledger, null, 1));
 const saveManifest = () => {
   const m = {};
@@ -117,7 +133,7 @@ let made = 0;
 for (const row of pending) {
   try {
     const r = await fetch(
-      `${API}/v1/text-to-speech/${VOICE_ID}?output_format=mp3_44100_128`,
+      `${API}/v1/text-to-speech/${voiceOf(row)}?output_format=mp3_44100_128`,
       {
         method: "POST",
         headers: { ...headers, "Content-Type": "application/json" },
