@@ -528,39 +528,71 @@ button {
 
   // 韓国語は ElevenLabs V4 で作った保存済み mp3 を再生する（通常利用時に外部APIは呼ばない）。
   // 未生成のフレーズは、端末の読み上げに切り替えず、状態を画面に出す。
-  const KO_AUDIO = { map: {}, loaded: false, player: null };
+  // iPhone(Safari)は、タップの直接の処理の外では、音を鳴らせない。
+  // 1) 韓国語は、1つの共有Audioを使い回す（最初のタップで鳴らせる状態にしておく）
+  // 2) 端末の声は、タップの処理の中で、まとめて予約する（タイマーでは呼ばない）
+  const SILENT_WAV = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=";
+  const KO_AUDIO = { map: {}, loaded: false, player: new Audio(), unlocked: false };
+  KO_AUDIO.player.preload = "auto";
   fetch("audio/ko/manifest.json")
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({}))
     .then((m) => { KO_AUDIO.map = m || {}; KO_AUDIO.loaded = true; });
 
+  function unlockAudio() {
+    if (KO_AUDIO.unlocked) return;
+    KO_AUDIO.unlocked = true;
+    try {
+      const a = KO_AUDIO.player;
+      a.src = SILENT_WAV;
+      a.play().then(() => { if (a.getAttribute("src") === SILENT_WAV) a.pause(); }).catch(() => {});
+    } catch (_) {}
+    try {
+      if (window.speechSynthesis) {
+        const u = new SpeechSynthesisUtterance(" ");
+        u.volume = 0;
+        window.speechSynthesis.speak(u);
+      }
+    } catch (_) {}
+  }
+  ["touchend", "click"].forEach((ev) => document.addEventListener(ev, unlockAudio, { capture: true }));
+
   function speakKo(text) {
     try {
       if (window.speechSynthesis) window.speechSynthesis.cancel();
-      if (KO_AUDIO.player) KO_AUDIO.player.pause();
       const file = KO_AUDIO.map[String(text)];
       if (!file) {
         toast(KO_AUDIO.loaded ? "おんせいを じゅんびちゅうだよ" : "ちょっと まってね");
         return;
       }
-      KO_AUDIO.player = new Audio(file);
-      KO_AUDIO.player.play().catch(() => toast("おとが ならなかったよ。もういちど おしてね"));
+      const a = KO_AUDIO.player;
+      a.pause();
+      a.src = file;
+      a.currentTime = 0;
+      a.play().catch(() => toast("おとが ならなかったよ。もういちど おしてね"));
+    } catch (_) {}
+  }
+
+  // 端末の声。複数の文は、1回のタップの中で、順番に予約する（途中で打ち切らない）
+  function speakQueue(texts, lang = "ja-JP") {
+    try {
+      if (!window.speechSynthesis) return;
+      window.speechSynthesis.cancel();
+      const voices = window.speechSynthesis.getVoices() || [];
+      const prefer = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
+      texts.forEach((t) => {
+        const u = new SpeechSynthesisUtterance(String(t));
+        u.lang = lang;
+        u.rate = lang.startsWith("ko") ? 0.88 : 0.95;
+        if (prefer) u.voice = prefer;
+        window.speechSynthesis.speak(u);
+      });
     } catch (_) {}
   }
 
   function speak(text, lang = "ja-JP") {
     if (String(lang).toLowerCase().startsWith("ko")) { speakKo(text); return; }
-    try {
-      if (!window.speechSynthesis) return;
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text));
-      u.lang = lang;
-      u.rate = lang.startsWith("ko") ? 0.88 : 0.95;
-      const voices = window.speechSynthesis.getVoices() || [];
-      const prefer = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
-      if (prefer) u.voice = prefer;
-      window.speechSynthesis.speak(u);
-    } catch (_) {}
+    speakQueue([text], lang);
   }
 
   function shuffle(arr) {
@@ -1286,9 +1318,7 @@ button {
         </div>
         <button class="btn" id="story-speak" data-testid="story-speak">🔊 よんでもらう</button>
       `);
-      $("#story-speak").onclick = () => {
-        TUNA_TORO_STORY.forEach((l, i) => setTimeout(() => speak(`${l.who}。${l.text}`, "ja-JP"), i * 2200));
-      };
+      $("#story-speak").onclick = () => speakQueue(TUNA_TORO_STORY.map((l) => `${l.who}。${l.text}`), "ja-JP");
       return;
     }
     if (id === "hangul-origin") {
@@ -1296,7 +1326,7 @@ button {
         <div class="story">${HANGUL_ORIGIN.map((t) => `<div class="line">${t}</div>`).join("")}</div>
         <button class="btn" id="origin-speak" data-testid="origin-speak">🔊 きく</button>
       `);
-      $("#origin-speak").onclick = () => HANGUL_ORIGIN.forEach((t, i) => setTimeout(() => speak(t, "ja-JP"), i * 2600));
+      $("#origin-speak").onclick = () => speakQueue(HANGUL_ORIGIN, "ja-JP");
       return;
     }
     if (id === "make-letter") return openMakeLetter();
