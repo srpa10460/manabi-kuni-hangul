@@ -557,29 +557,14 @@ button {
     } catch (_) {}
   }
 
-  // 端末の読み上げ（保存済み mp3 がない日本語・英語の代用）
-  function speakDevice(text, lang, onEnd) {
-    try {
-      if (!window.speechSynthesis) { if (onEnd) onEnd(); return; }
-      window.speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(String(text));
-      u.lang = lang;
-      u.rate = lang.startsWith("ko") ? 0.88 : 0.95;
-      const voices = window.speechSynthesis.getVoices() || [];
-      const prefer = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith(lang.slice(0, 2).toLowerCase()));
-      if (prefer) u.voice = prefer;
-      if (onEnd) { u.onend = onEnd; u.onerror = onEnd; }
-      window.speechSynthesis.speak(u);
-    } catch (_) { if (onEnd) onEnd(); }
-  }
-
   let seqToken = 0;
   function speak(text, lang = "ja-JP") {
     seqToken += 1; // 途中の連続再生があれば、止める
     if (String(lang).toLowerCase().startsWith("ko")) { speakKo(text); return; }
+    // 日本語・英語も韓国語と同じく、保存済みの V4 mp3 だけを再生する（端末のロボット音声には戻さない）
     const file = KO_AUDIO.map[String(text)];
     if (file) { try { playFile(file); } catch (_) {} return; }
-    speakDevice(text, lang);
+    toast(KO_AUDIO.loaded ? "おんせいを じゅんびちゅうだよ" : "ちょっと まってね");
   }
 
   // 複数の文を、前の文が終わってから順に再生する（途中で打ち切らない）
@@ -589,7 +574,7 @@ button {
       if (token !== seqToken || i >= texts.length) return;
       const file = KO_AUDIO.map[String(texts[i])];
       if (file) playFile(file, () => step(i + 1));
-      else speakDevice(texts[i], lang, () => step(i + 1));
+      else { toast(KO_AUDIO.loaded ? "おんせいを じゅんびちゅうだよ" : "ちょっと まってね"); step(i + 1); }
     };
     step(0);
   }
