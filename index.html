@@ -1076,18 +1076,18 @@ button {
     `);
     const paint = () => {
       $("#jamo-L").innerHTML = initials.map((x) => `
-        <button class="jamo ${x.L === L ? "sun" : ""}" data-L="${x.L}" style="${x.L === L ? "background:var(--sun)" : ""}">${x.ch}</button>`).join("");
+        <button class="jamo ${x.L === L ? "sun" : ""}" data-initial="${x.L}" style="${x.L === L ? "background:var(--sun)" : ""}">${x.ch}</button>`).join("");
       $("#jamo-V").innerHTML = medials.map((x) => `
-        <button class="jamo" data-V="${x.V}" style="${x.V === V ? "background:var(--sun)" : ""}">${x.ch}</button>`).join("");
+        <button class="jamo" data-medial="${x.V}" style="${x.V === V ? "background:var(--sun)" : ""}">${x.ch}</button>`).join("");
       const s = hangulSyllable(L, V, 0);
       $("#built-syllable").textContent = s;
     };
     paint();
     $("#activity-root").onclick = (e) => {
-      const lb = e.target.closest("[data-L]");
-      const vb = e.target.closest("[data-V]");
-      if (lb) { L = Number(lb.dataset.L); paint(); }
-      if (vb) { V = Number(vb.dataset.V); paint(); }
+      const lb = e.target.closest("[data-initial]");
+      const vb = e.target.closest("[data-medial]");
+      if (lb) { L = Number(lb.dataset.initial); paint(); }
+      if (vb) { V = Number(vb.dataset.medial); paint(); }
       if (e.target.id === "btn-speak-built") speak($("#built-syllable").textContent, "ko-KR");
     };
   }
