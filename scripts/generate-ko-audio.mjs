@@ -30,7 +30,7 @@ const manifestPath = path.join(root, ...SETS[setName].manifest);
 // 声: ko は Seol。ja / en の既定は Naonao（明るく、やさしい日本語。英語も話せる）。--voice-ja / --voice-en で変更できる
 const VOICES = {
   ko: "jSpOhBjpBv24H71iq4pg", // Seol - Calm & Clear Korean
-  ja: argOf("--voice-ja") || "ugm72Mu4IdEPFVPLmz5z", // Naonao
+  ja: argOf("--voice-ja") || "GR4dBIFsYe57TxyrHKXz", // EIKO
   en: argOf("--voice-en") || "ugm72Mu4IdEPFVPLmz5z", // Naonao
 };
 const voiceOf = (row) => row.voice_id || VOICES[row.lang || "ko"];
