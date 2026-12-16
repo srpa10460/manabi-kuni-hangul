@@ -5,7 +5,9 @@
   "description": "まなびのくに ハングルとなかよし",
   "scripts": {
     "smoke": "node scripts/headless-smoke.mjs",
-    "serve": "python3 -m http.server 8765 --bind 127.0.0.1"
+    "serve": "python3 -m http.server 8765 --bind 127.0.0.1",
+    "check:ko": "node scripts/check-ko-coverage.mjs",
+    "gen:ko": "node scripts/generate-ko-audio.mjs"
   },
   "devDependencies": {
     "puppeteer-core": "^24.34.0"

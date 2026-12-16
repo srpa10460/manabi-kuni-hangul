@@ -526,7 +526,30 @@ button {
     $$(".screen").forEach((s) => s.classList.toggle("active", s.dataset.screen === id));
   }
 
+  // 韓国語は ElevenLabs V4 で作った保存済み mp3 を再生する（通常利用時に外部APIは呼ばない）。
+  // 未生成のフレーズは、端末の読み上げに切り替えず、状態を画面に出す。
+  const KO_AUDIO = { map: {}, loaded: false, player: null };
+  fetch("audio/ko/manifest.json")
+    .then((r) => (r.ok ? r.json() : {}))
+    .catch(() => ({}))
+    .then((m) => { KO_AUDIO.map = m || {}; KO_AUDIO.loaded = true; });
+
+  function speakKo(text) {
+    try {
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      if (KO_AUDIO.player) KO_AUDIO.player.pause();
+      const file = KO_AUDIO.map[String(text)];
+      if (!file) {
+        toast(KO_AUDIO.loaded ? "おんせいを じゅんびちゅうだよ" : "ちょっと まってね");
+        return;
+      }
+      KO_AUDIO.player = new Audio(file);
+      KO_AUDIO.player.play().catch(() => toast("おとが ならなかったよ。もういちど おしてね"));
+    } catch (_) {}
+  }
+
   function speak(text, lang = "ja-JP") {
+    if (String(lang).toLowerCase().startsWith("ko")) { speakKo(text); return; }
     try {
       if (!window.speechSynthesis) return;
       window.speechSynthesis.cancel();
@@ -621,7 +644,7 @@ button {
     { who: "ハチワレ", text: "ぼくも うれしいよ！", ko: "나도 기뻐!" },
     { who: "うさぎ", text: "ヤハ！", ko: "야하!" },
     { who: "ちいかわ", text: "ありがとう…", ko: "고마워…" },
-    { who: "ハチワレ", text: "がんばろうね。", ko: "힘냈다!" }
+    { who: "ハチワレ", text: "がんばろうね。", ko: "힘내자!" }
   ];
 
   const TUNA_TORO_STORY = [
@@ -1053,18 +1076,18 @@ button {
     `);
     const paint = () => {
       $("#jamo-L").innerHTML = initials.map((x) => `
-        <button class="jamo ${x.L === L ? "sun" : ""}" data-L="${x.L}" style="${x.L === L ? "background:var(--sun)" : ""}">${x.ch}</button>`).join("");
+        <button class="jamo ${x.L === L ? "sun" : ""}" data-initial="${x.L}" style="${x.L === L ? "background:var(--sun)" : ""}">${x.ch}</button>`).join("");
       $("#jamo-V").innerHTML = medials.map((x) => `
-        <button class="jamo" data-V="${x.V}" style="${x.V === V ? "background:var(--sun)" : ""}">${x.ch}</button>`).join("");
+        <button class="jamo" data-medial="${x.V}" style="${x.V === V ? "background:var(--sun)" : ""}">${x.ch}</button>`).join("");
       const s = hangulSyllable(L, V, 0);
       $("#built-syllable").textContent = s;
     };
     paint();
     $("#activity-root").onclick = (e) => {
-      const lb = e.target.closest("[data-L]");
-      const vb = e.target.closest("[data-V]");
-      if (lb) { L = Number(lb.dataset.L); paint(); }
-      if (vb) { V = Number(vb.dataset.V); paint(); }
+      const lb = e.target.closest("[data-initial]");
+      const vb = e.target.closest("[data-medial]");
+      if (lb) { L = Number(lb.dataset.initial); paint(); }
+      if (vb) { V = Number(vb.dataset.medial); paint(); }
       if (e.target.id === "btn-speak-built") speak($("#built-syllable").textContent, "ko-KR");
     };
   }
